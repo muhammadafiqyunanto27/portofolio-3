@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F1F0E8;
+  --color-ink: #171717;
+  --color-stone: #77766F;
+  --color-vermilion: #FF5C35;
+  --color-cobalt: #3457FF;
+  --color-lime: #D6F36A;
+  --color-rule: #D4D2C8;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-paper: #F1F0E8;
+  --fg-ink: #171717;
+  --fg-stone: #77766F;
+  --accent-orange: #FF5C35;
+  --accent-blue: #3457FF;
+  --accent-lime: #D6F36A;
+  --border-rule: #D4D2C8;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-paper);
+    color: var(--fg-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--fg-ink);
+    min-height: 100vh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: var(--accent-lime);
+    color: var(--fg-ink);
+  }
+}
+
+/* Editorial grid & framing helpers */
+.editorial-frame {
+  border: 1px solid var(--border-rule);
+}
+
+.editorial-frame-dark {
+  border: 1px solid rgba(241, 240, 232, 0.22);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+}
+
+/* Subtle architectural grid background for Playground */
+.playground-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.playground-grid-bg-dark {
+  background-image:
+    linear-gradient(to right, rgba(241, 240, 232, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 240, 232, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Focus visibility for WCAG 2.2 AA */
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

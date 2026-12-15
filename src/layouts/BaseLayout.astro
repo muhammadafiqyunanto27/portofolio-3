@@ -1,0 +1,99 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@/styles/global.css';
+import { portfolioData } from '@/data/portfolio';
+import Navigation from '@/components/Navigation';
+import CustomCursor from '@/components/CustomCursor';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title = portfolioData.site.title,
+  description = portfolioData.site.description,
+  image = portfolioData.site.ogImage,
+  canonicalPath = Astro.url.pathname,
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, portfolioData.site.url).toString();
+const ogImageUrl = new URL(image, portfolioData.site.url).toString();
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: portfolioData.site.author,
+  jobTitle: portfolioData.site.role,
+  url: portfolioData.site.url,
+  email: `mailto:${portfolioData.site.email}`,
+  sameAs: portfolioData.contact.socials.map((s) => s.href),
+  description: portfolioData.site.description,
+};
+
+const structuredData = jsonLd ?? defaultJsonLd;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={portfolioData.site.author} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F1F0E8" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={portfolioData.site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={portfolioData.site.locale} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <ClientRouter />
+  </head>
+  <body class="bg-paper text-ink antialiased selection:bg-lime selection:text-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:font-mono-meta focus:text-xs focus:uppercase focus:tracking-widest focus:text-paper"
+    >
+      Skip to content
+    </a>
+
+    <Navigation
+      client:load
+      wordmark={portfolioData.site.wordmark}
+      items={portfolioData.navigation}
+      email={portfolioData.site.email}
+    />
+
+    <main id="main-content" class="relative w-full">
+      <slot />
+    </main>
+
+    <CustomCursor client:idle />
+  </body>
+</html>

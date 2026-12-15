@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { portfolioData } from '@/data/portfolio';
+---
+
+<BaseLayout
+  title={`404 — Page Not Found | ${portfolioData.site.author}`}
+  description="The requested page could not be found in PORTOFOLIO-3."
+  canonicalPath="/404"
+>
+  <section class="border-b border-ink bg-paper py-20 sm:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 gap-10 border border-ink bg-paper lg:grid-cols-12">
+        <div class="flex flex-col justify-between border-b border-ink bg-vermilion p-8 text-ink lg:col-span-5 lg:border-b-0 lg:border-r lg:p-12">
+          <span class="font-mono-meta text-xs uppercase tracking-[0.16em]">
+            ERROR / ROUTE NOT INDEXED
+          </span>
+          <h1 class="mt-8 font-display text-[clamp(5rem,16vw,11rem)] font-bold leading-[0.82] tracking-[-0.06em]">
+            404
+          </h1>
+        </div>
+
+        <div class="flex flex-col justify-between p-8 lg:col-span-7 lg:p-12">
+          <div>
+            <p class="font-mono-meta text-xs uppercase tracking-[0.14em] text-stone">
+              KESTEN.03 ARCHIVE
+            </p>
+            <h2 class="mt-3 font-display text-3xl font-bold uppercase leading-tight tracking-[-0.03em] text-ink sm:text-5xl">
+              THIS PAGE IS OFF THE GRID.
+            </h2>
+            <p class="mt-4 max-w-lg text-base leading-relaxed text-ink/80">
+              The route you requested does not exist or has been moved. Return to the homepage or jump directly into the four selected case studies.
+            </p>
+          </div>
+
+          <div class="mt-10 flex flex-wrap gap-3 border-t border-rule pt-6">
+            <a
+              href="/"
+              data-cursor="button"
+              class="inline-flex items-center gap-2 bg-ink px-6 py-3.5 font-display text-sm font-bold uppercase tracking-wider text-paper transition-colors hover:bg-cobalt"
+            >
+              Return Home
+            </a>
+            <a
+              href="/#works"
+              data-cursor="link"
+              class="inline-flex items-center gap-2 border border-ink bg-paper px-6 py-3.5 font-display text-sm font-bold uppercase tracking-wider text-ink transition-colors hover:bg-lime"
+            >
+              Selected Works
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

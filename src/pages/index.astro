@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { portfolioData } from '@/data/portfolio';
+import HeroSection from '@/components/HeroSection';
+import SelectedWorks from '@/components/SelectedWorks';
+import AboutSection from '@/components/AboutSection';
+import ExpertiseSection from '@/components/ExpertiseSection';
+import PlaygroundSection from '@/components/PlaygroundSection';
+import ContactSection from '@/components/ContactSection';
+---
+
+<BaseLayout
+  title={portfolioData.site.title}
+  description={portfolioData.site.description}
+  image={portfolioData.site.ogImage}
+  canonicalPath="/"
+>
+  <HeroSection client:load hero={portfolioData.hero} />
+  <SelectedWorks client:visible projects={portfolioData.projects} />
+  <AboutSection client:visible about={portfolioData.about} />
+  <ExpertiseSection client:visible expertise={portfolioData.expertise} />
+  <PlaygroundSection client:visible playground={portfolioData.playground} />
+  <ContactSection
+    client:visible
+    contact={portfolioData.contact}
+    wordmark={portfolioData.site.wordmark}
+  />
+</BaseLayout>

@@ -1,0 +1,239 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactSection from '@/components/ContactSection';
+import {
+  portfolioData,
+  getNextProject,
+  type ProjectItem,
+  type AccentTone,
+} from '@/data/portfolio';
+
+export function getStaticPaths() {
+  return portfolioData.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+const nextProject = getNextProject(project.slug);
+
+const accentStyles: Record<AccentTone, { badge: string; border: string }> = {
+  vermilion: { badge: 'bg-vermilion text-ink', border: 'border-vermilion' },
+  cobalt: { badge: 'bg-cobalt text-paper', border: 'border-cobalt' },
+  lime: { badge: 'bg-lime text-ink', border: 'border-lime' },
+  ink: { badge: 'bg-ink text-paper', border: 'border-ink' },
+};
+
+const tone = accentStyles[project.accent];
+
+const projectJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.title,
+  description: project.summary,
+  dateCreated: project.year,
+  creator: {
+    '@type': 'Person',
+    name: portfolioData.site.author,
+  },
+  image: new URL(project.heroImage.src, portfolioData.site.url).toString(),
+  url: new URL(`/work/${project.slug}`, portfolioData.site.url).toString(),
+};
+---
+
+<BaseLayout
+  title={`${project.title} — ${portfolioData.site.author}`}
+  description={project.summary}
+  image={project.heroImage.src}
+  canonicalPath={`/work/${project.slug}`}
+  jsonLd={projectJsonLd}
+>
+  <article class="border-b border-ink bg-paper">
+    {/* Project Header */}
+    <header class="border-b border-ink">
+      <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-16 lg:px-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 font-mono-meta text-xs uppercase tracking-[0.14em]">
+          <a
+            href="/#works"
+            data-cursor="link"
+            class="inline-flex items-center gap-2 text-ink underline-offset-4 hover:underline"
+          >
+            ← Back to Selected Works
+          </a>
+          <span class={`px-3 py-1 font-medium ${tone.badge}`}>
+            CASE {project.index} / {project.year}
+          </span>
+        </div>
+
+        <h1 class="font-display text-[clamp(2.75rem,8vw,6.75rem)] font-bold uppercase leading-[0.9] tracking-[-0.045em] text-ink">
+          {project.title}
+        </h1>
+        <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink/85 sm:text-2xl">
+          {project.subtitle}
+        </p>
+
+        {/* Metadata bar */}
+        <dl class="mt-10 grid grid-cols-1 gap-6 border-t border-ink pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <dt class="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-stone">
+              Client
+            </dt>
+            <dd class="mt-1 font-display text-base font-bold text-ink">{project.client}</dd>
+          </div>
+          <div>
+            <dt class="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-stone">
+              Role
+            </dt>
+            <dd class="mt-1 font-display text-base font-bold text-ink">{project.role}</dd>
+          </div>
+          <div>
+            <dt class="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-stone">
+              Discipline
+            </dt>
+            <dd class="mt-1 font-display text-base font-bold text-ink">{project.discipline}</dd>
+          </div>
+          <div>
+            <dt class="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-stone">
+              Year
+            </dt>
+            <dd class="mt-1 font-display text-base font-bold text-ink">{project.year}</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    {/* Hero Plate */}
+    <section class="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
+      <figure class="border border-ink bg-ink">
+        <div class="aspect-[16/9] w-full overflow-hidden">
+          <img
+            src={project.heroImage.src}
+            alt={project.heroImage.alt}
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        {project.heroImage.caption && (
+          <figcaption class="border-t border-ink bg-paper px-4 py-3 font-mono-meta text-[11px] uppercase tracking-[0.14em] text-ink">
+            {project.heroImage.caption}
+          </figcaption>
+        )}
+      </figure>
+    </section>
+
+    {/* Editorial Narrative */}
+    <section class="mx-auto max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-10 lg:pb-24">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div class="space-y-10 lg:col-span-7">
+          <div class={`border-l-4 pl-5 ${tone.border}`}>
+            <h2 class="font-mono-meta text-xs uppercase tracking-[0.14em] text-stone">
+              01 / THE CHALLENGE
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-ink sm:text-lg">{project.challenge}</p>
+          </div>
+
+          <div class="border-t border-rule pt-8">
+            <h2 class="font-mono-meta text-xs uppercase tracking-[0.14em] text-stone">
+              02 / EDITORIAL & INTERACTIVE APPROACH
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-ink sm:text-lg">{project.approach}</p>
+          </div>
+
+          <div class="border-t border-rule pt-8">
+            <h2 class="font-mono-meta text-xs uppercase tracking-[0.14em] text-stone">
+              03 / OUTCOME
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-ink sm:text-lg">{project.outcome}</p>
+          </div>
+        </div>
+
+        <aside class="space-y-8 lg:col-span-5">
+          <div class="border border-ink bg-paper p-6">
+            <h2 class="font-mono-meta text-xs uppercase tracking-[0.14em] text-stone">
+              DELIVERABLES
+            </h2>
+            <ul class="mt-4 divide-y divide-rule">
+              {project.deliverables.map((item, idx) => (
+                <li class="flex items-baseline justify-between py-3">
+                  <span class="font-display text-base font-bold text-ink">{item}</span>
+                  <span class="font-mono-meta text-xs text-stone">0{idx + 1}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="border border-ink bg-ink p-6 text-paper">
+            <h2 class="font-mono-meta text-xs uppercase tracking-[0.14em] text-lime">
+              SYSTEM SPECIFICATIONS
+            </h2>
+            <dl class="mt-4 divide-y divide-paper/15">
+              {project.specs.map((spec) => (
+                <div class="py-3">
+                  <dt class="font-mono-meta text-[11px] uppercase tracking-wider text-paper/65">
+                    {spec.label}
+                  </dt>
+                  <dd class="mt-1 font-display text-base font-bold text-paper">{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      {/* Supporting Gallery Plates */}
+      <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {project.gallery.map((img) => (
+          <figure class="border border-ink bg-paper">
+            <div class="aspect-[4/3] overflow-hidden bg-ink">
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            {img.caption && (
+              <figcaption class="border-t border-ink px-4 py-3 font-mono-meta text-[10px] uppercase tracking-[0.14em] text-ink">
+                {img.caption}
+              </figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
+
+      {/* Next Project Navigation */}
+      <div class="mt-16 border-t border-ink pt-10">
+        <p class="font-mono-meta text-xs uppercase tracking-[0.14em] text-stone">NEXT CASE STUDY</p>
+        <a
+          href={`/work/${nextProject.slug}`}
+          data-cursor="project"
+          data-cursor-label="NEXT"
+          class="group mt-3 flex flex-col justify-between gap-4 border border-ink bg-paper p-6 transition-colors hover:bg-ink hover:text-paper sm:flex-row sm:items-center sm:p-8"
+        >
+          <div>
+            <span class="font-mono-meta text-xs uppercase tracking-widest text-stone group-hover:text-lime">
+              {nextProject.index} / {nextProject.discipline}
+            </span>
+            <h3 class="mt-1 font-display text-3xl font-bold uppercase tracking-tight sm:text-5xl">
+              {nextProject.title}
+            </h3>
+          </div>
+          <span class="font-mono-meta text-xs uppercase tracking-widest underline underline-offset-4">
+            Open Project →
+          </span>
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <ContactSection
+    client:visible
+    contact={portfolioData.contact}
+    wordmark={portfolioData.site.wordmark}
+  />
+</BaseLayout>
