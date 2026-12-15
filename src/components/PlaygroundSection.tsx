@@ -91,7 +91,13 @@ export default function PlaygroundSection({ playground }: PlaygroundSectionProps
         </div>
 
         {/* Interactive Lab Grid */}
-        <div className="grid grid-cols-1 border border-ink lg:grid-cols-12">
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 border border-ink lg:grid-cols-12"
+        >
           {/* Controls */}
           <div className="space-y-6 border-b border-ink bg-paper p-6 lg:col-span-4 lg:border-b-0 lg:border-r">
             <div>
@@ -287,7 +293,7 @@ export default function PlaygroundSection({ playground }: PlaygroundSectionProps
               <span className={preset.fgClass}>KESTEN.03</span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

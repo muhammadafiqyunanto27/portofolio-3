@@ -41,8 +41,14 @@ export default function AboutSection({ about }: AboutSectionProps) {
 
             {/* Three sharp editorial principles */}
             <div className="mt-10 grid grid-cols-1 gap-6 border-t border-paper/20 pt-8 sm:grid-cols-3">
-              {about.principles.map((item) => (
-                <div key={item.code}>
+              {about.principles.map((item, idx) => (
+                <motion.div
+                  key={item.code}
+                  initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                >
                   <span className="font-mono-meta text-[11px] uppercase tracking-widest text-lime">
                     {item.code}
                   </span>
@@ -50,7 +56,7 @@ export default function AboutSection({ about }: AboutSectionProps) {
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-paper/70">{item.detail}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>
@@ -78,8 +84,15 @@ export default function AboutSection({ about }: AboutSectionProps) {
                 EXPERIENCE TIMELINE
               </h3>
               <ol className="mt-5 divide-y divide-paper/15">
-                {about.experience.map((exp) => (
-                  <li key={`${exp.period}-${exp.organization}`} className="py-4 first:pt-0">
+                {about.experience.map((exp, idx) => (
+                  <motion.li
+                    key={`${exp.period}-${exp.organization}`}
+                    initial={prefersReduced ? false : { opacity: 0, x: -14 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                    className="py-4 first:pt-0"
+                  >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-display text-lg font-bold text-paper">
                         {exp.role}
@@ -92,7 +105,7 @@ export default function AboutSection({ about }: AboutSectionProps) {
                       {exp.organization} — {exp.location}
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-paper/75">{exp.focus}</p>
-                  </li>
+                  </motion.li>
                 ))}
               </ol>
             </div>

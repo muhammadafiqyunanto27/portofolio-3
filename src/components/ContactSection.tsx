@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import type { PortfolioData } from '@/data/portfolio';
 import MagneticButton from './MagneticButton';
@@ -8,6 +9,8 @@ interface ContactSectionProps {
 }
 
 export default function ContactSection({ contact, wordmark }: ContactSectionProps) {
+  const prefersReduced = useReducedMotion();
+
   return (
     <footer id="contact" className="bg-ink text-paper">
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
@@ -15,9 +18,17 @@ export default function ContactSection({ contact, wordmark }: ContactSectionProp
           {contact.eyebrow}
         </p>
 
-        <h2 className="mt-4 max-w-4xl font-display text-[clamp(2.5rem,7.5vw,6.25rem)] font-bold uppercase leading-[0.9] tracking-[-0.045em] text-paper">
-          {contact.headline}
-        </h2>
+        <div className="mt-4 overflow-hidden">
+          <motion.h2
+            initial={prefersReduced ? false : { y: '100%' }}
+            whileInView={{ y: '0%' }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-4xl font-display text-[clamp(2.5rem,7.5vw,6.25rem)] font-bold uppercase leading-[0.9] tracking-[-0.045em] text-paper"
+          >
+            {contact.headline}
+          </motion.h2>
+        </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 border-t border-paper/20 pt-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
@@ -41,8 +52,14 @@ export default function ContactSection({ contact, wordmark }: ContactSectionProp
               CHANNELS — {contact.locationNote}
             </p>
             <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {contact.socials.map((social) => (
-                <li key={social.label}>
+              {contact.socials.map((social, idx) => (
+                <motion.li
+                  key={social.label}
+                  initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                >
                   <a
                     href={social.href}
                     target="_blank"
@@ -56,7 +73,7 @@ export default function ContactSection({ contact, wordmark }: ContactSectionProp
                     </div>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
-                </li>
+                </motion.li>
               ))}
             </ul>
           </div>
