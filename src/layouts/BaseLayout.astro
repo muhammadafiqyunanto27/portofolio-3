@@ -75,9 +75,54 @@ const structuredData = jsonLd ?? defaultJsonLd;
     <meta name="twitter:image" content={ogImageUrl} />
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline>
+      (() => {
+        try {
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const seen = sessionStorage.getItem('kesten-03-intro-seen') === '1';
+          if (!reduced && !seen) {
+            document.documentElement.dataset.introLoading = 'true';
+          }
+        } catch {
+          // Storage unavailable; skip intro lock
+        }
+      })();
+    </script>
     <ClientRouter />
   </head>
   <body class="bg-paper text-ink antialiased selection:bg-lime selection:text-ink">
+    <div
+      id="initial-loader-curtain"
+      aria-hidden="true"
+      class="fixed inset-0 z-[119] flex-col justify-between bg-ink px-6 py-8 text-paper sm:px-10 sm:py-10"
+    >
+      <div class="flex items-center justify-between border-b border-paper/20 pb-4 font-mono-meta text-xs uppercase tracking-[0.16em]">
+        <span class="font-display text-sm font-bold tracking-tight text-paper">
+          KESTEN<span class="text-vermilion">.03</span>
+        </span>
+        <span class="text-lime">CALIBRATING GRID</span>
+      </div>
+      <div class="my-auto flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <p class="font-display text-2xl font-bold uppercase leading-tight tracking-tight text-paper/85 sm:text-4xl">
+          NEO-MODERNIST
+          <br />
+          DIGITAL PLAYGROUND
+        </p>
+        <div class="font-display text-[clamp(4.5rem,16vw,11rem)] font-bold leading-[0.82] tracking-[-0.06em] tabular-nums text-paper">
+          000<span class="text-vermilion">%</span>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div class="h-2 w-full overflow-hidden bg-paper/15">
+          <div class="h-full w-0 bg-vermilion" />
+        </div>
+        <div class="flex items-center justify-between font-mono-meta text-[10px] uppercase tracking-[0.16em] text-paper/60">
+          <span>AMSTERDAM / TOKYO</span>
+          <span>PORTOFOLIO-3</span>
+        </div>
+      </div>
+    </div>
+
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:font-mono-meta focus:text-xs focus:uppercase focus:tracking-widest focus:text-paper"

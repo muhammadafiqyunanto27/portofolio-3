@@ -97,3 +97,16 @@
     scroll-behavior: auto;
   }
 }
+
+/* Pre-hydration loading curtain to prevent any navbar/content flash before PageLoader mounts */
+#initial-loader-curtain {
+  display: none;
+}
+
+html[data-intro-loading="true"] {
+  overflow: hidden;
+}
+
+html[data-intro-loading="true"] #initial-loader-curtain {
+  display: flex;
+}

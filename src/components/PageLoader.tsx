@@ -9,17 +9,47 @@ export default function PageLoader() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (prefersReduced) return;
-    try {
-      if (sessionStorage.getItem(SESSION_KEY) === '1') {
-        return;
+    const html = document.documentElement;
+    const staticCurtain = document.getElementById('initial-loader-curtain');
+
+    const cleanupStaticCurtain = () => {
+      if (staticCurtain) {
+        staticCurtain.style.display = 'none';
       }
-      sessionStorage.setItem(SESSION_KEY, '1');
+      delete html.dataset.introLoading;
+    };
+
+    if (prefersReduced) {
+      cleanupStaticCurtain();
+      return;
+    }
+
+    let shouldShow = html.dataset.introLoading === 'true';
+    try {
+      if (!shouldShow && sessionStorage.getItem(SESSION_KEY) !== '1') {
+        shouldShow = true;
+      }
+      if (shouldShow) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+      }
     } catch {
       // Ignore storage restrictions
     }
 
+    if (!shouldShow) {
+      cleanupStaticCurtain();
+      return;
+    }
+
     setVisible(true);
+
+    // Once React overlay is mounted on top (z-120), hide the static pre-hydration curtain
+    // so the exit slide-up reveals the real page cleanly.
+    const hideCurtainTimer = window.setTimeout(() => {
+      if (staticCurtain) {
+        staticCurtain.style.display = 'none';
+      }
+    }, 30);
 
     let frame = 0;
     const totalFrames = 36;
@@ -29,11 +59,17 @@ export default function PageLoader() {
       setProgress(eased);
       if (frame >= totalFrames) {
         window.clearInterval(interval);
-        window.setTimeout(() => setVisible(false), 240);
+        window.setTimeout(() => {
+          setVisible(false);
+          delete html.dataset.introLoading;
+        }, 240);
       }
     }, 28);
 
-    return () => window.clearInterval(interval);
+    return () => {
+      window.clearTimeout(hideCurtainTimer);
+      window.clearInterval(interval);
+    };
   }, [prefersReduced]);
 
   return (
